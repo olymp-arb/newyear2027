@@ -1,0 +1,345 @@
+<!-- Новогодний виджет: Карта мира + 37 часовых поясов + 4 мелодии + Анимация -->
+<div id="ny-pro-widget" style="position: relative; max-width: 1140px; margin: 20px auto; padding: 28px 24px; background: radial-gradient(circle at top, #1e293b 0%, #090d16 100%); color: #f8fafc; border-radius: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; box-shadow: 0 18px 40px rgba(0,0,0,0.55); overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.25);">
+  
+  <!-- Слой с плавающими картинками -->
+  <div id="ny-pro-floaters" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: hidden;"></div>
+
+  <!-- Основной слой контента -->
+  <div style="position: relative; z-index: 2;">
+    
+    <!-- Шапка и управление -->
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+      <div>
+        <h2 id="ny-pro-title" style="margin: 0 0 6px; font-size: 26px; font-weight: 800; background: linear-gradient(90deg, #38bdf8, #818cf8, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+          🎄 Новый год по всей планете
+        </h2>
+        <p style="margin: 0; font-size: 14px; color: #94a3b8;">
+          От острова Киритимати (первыми) до Американского Самоа (последними)
+        </p>
+      </div>
+
+      <!-- Панель музыки и эффектов -->
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+        <select id="ny-track-select" style="cursor: pointer; background: rgba(15, 23, 42, 0.9); color: #f8fafc; border: 1px solid rgba(56, 189, 248, 0.4); padding: 10px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; outline: none;">
+          <option value="jingle">🔔 Jingle Bells</option>
+          <option value="elka">🌲 В лесу родилась ёлочка</option>
+          <option value="wish">🥂 We Wish You a Merry Christmas</option>
+          <option value="chimes">🕰️ Бой курантов (Полночь)</option>
+        </select>
+
+        <button id="ny-pro-music-btn" style="cursor: pointer; background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; border: none; padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4); transition: transform 0.15s;">
+          ▶️ Играть
+        </button>
+
+        <button id="ny-pro-anim-btn" style="cursor: pointer; background: rgba(255,255,255,0.1); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.15); padding: 10px 14px; border-radius: 12px; font-size: 14px; font-weight: 600;">
+          ❄️ Эффекты: ВКЛ
+        </button>
+      </div>
+    </div>
+
+    <!-- Интерактивная карта мира -->
+    <div style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 16px; padding: 16px; margin-bottom: 24px; backdrop-filter: blur(6px);">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
+        <span style="font-size: 15px; font-weight: 700; color: #e2e8f0;">🗺️ Карта наступления Нового года (слева направо по часовым поясам)</span>
+        <div style="display: flex; gap: 14px; font-size: 12px; color: #cbd5e1;">
+          <span style="display: flex; align-items: center; gap: 5px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #4ade80; display: inline-block; box-shadow: 0 0 8px #4ade80;"></span> Уже наступил</span>
+          <span style="display: flex; align-items: center; gap: 5px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #facc15; display: inline-block; box-shadow: 0 0 8px #facc15;"></span> Следующий на очереди</span>
+          <span style="display: flex; align-items: center; gap: 5px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #38bdf8; display: inline-block;"></span> Ожидают</span>
+        </div>
+      </div>
+
+      <!-- SVG Карта мира со шкалой долготы и маркерами -->
+      <div style="position: relative; width: 100%; overflow: hidden; border-radius: 12px; background: #070b14; border: 1px solid rgba(255,255,255,0.08);">
+        <svg id="ny-world-map" viewBox="0 0 1000 420" style="width: 100%; height: auto; display: block;">
+          <!-- Сетка меридианов -->
+          <g stroke="rgba(148, 163, 184, 0.12)" stroke-width="1">
+            <line x1="100" y1="0" x2="100" y2="420" />
+            <line x1="200" y1="0" x2="200" y2="420" />
+            <line x1="300" y1="0" x2="300" y2="420" />
+            <line x1="400" y1="0" x2="400" y2="420" />
+            <line x1="500" y1="0" x2="500" y2="420" stroke="rgba(56, 189, 248, 0.25)" stroke-dasharray="4,4" />
+            <line x1="600" y1="0" x2="600" y2="420" />
+            <line x1="700" y1="0" x2="700" y2="420" />
+            <line x1="800" y1="0" x2="800" y2="420" />
+            <line x1="900" y1="0" x2="900" y2="420" />
+            <line x1="0" y1="210" x2="1000" y2="210" stroke="rgba(56, 189, 248, 0.2)" />
+          </g>
+
+          <!-- Стилизованные континенты (центр карты: Тихий океан слева (UTC+14), Америка справа (UTC-11)) -->
+          <g fill="#1e293b" stroke="#334155" stroke-width="1.5">
+            <!-- Австралия и Новая Зеландия (слева, где Новый год наступает раньше) -->
+            <path d="M 115,275 L 175,265 L 195,305 L 165,335 L 115,320 Z" />
+            <path d="M 215,335 L 230,330 L 235,355 L 210,360 Z" />
+            <!-- Азия и Дальний Восток -->
+            <path d="M 120,75 L 240,65 L 330,75 L 385,115 L 365,185 L 295,220 L 245,235 L 215,195 L 175,180 L 140,130 Z" />
+            <!-- Европа -->
+            <path d="M 385,80 L 470,70 L 505,110 L 485,155 L 420,160 L 385,130 Z" />
+            <!-- Африка -->
+            <path d="M 415,170 L 495,170 L 530,225 L 495,315 L 455,315 L 435,245 L 405,215 Z" />
+            <!-- Северная Америка (справа, где Новый год наступает позже) -->
+            <path d="M 660,65 L 820,65 L 860,125 L 800,195 L 750,215 L 720,175 L 675,120 Z" />
+            <!-- Южная Америка -->
+            <path d="M 785,225 L 855,240 L 875,305 L 825,380 L 795,360 L 775,275 Z" />
+          </g>
+
+          <!-- Подписи океанов и ориентиров -->
+          <text x="35" y="395" fill="#64748b" font-size="12" font-family="sans-serif">← Первыми (UTC+14 Киритимати)</text>
+          <text x="735" y="395" fill="#64748b" font-size="12" font-family="sans-serif">Последними (UTC-11 Самоа) →</text>
+
+          <!-- Слой для динамических маркеров городов/поясов -->
+          <g id="ny-map-markers"></g>
+        </svg>
+      </div>
+      <div id="ny-map-tooltip" style="margin-top: 8px; font-size: 13px; color: #38bdf8; min-height: 20px; text-align: center;">
+        Наведите на точку на карте или следите за волной праздника в реальном времени
+      </div>
+    </div>
+
+    <!-- Сетка всех 37 часовых поясов -->
+    <div id="ny-pro-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px;"></div>
+  </div>
+</div>
+
+<style>
+  @keyframes nyFloatWave {
+    0% { transform: translateY(-40px) translateX(0px) rotate(0deg); opacity: 0; }
+    15% { opacity: 0.9; }
+    50% { transform: translateY(550px) translateX(25px) rotate(180deg); }
+    85% { opacity: 0.9; }
+    100% { transform: translateY(1200px) translateX(-20px) rotate(360deg); opacity: 0; }
+  }
+  .ny-pro-floater {
+    position: absolute;
+    top: -30px;
+    user-select: none;
+    animation-name: nyFloatWave;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  .ny-map-dot {
+    cursor: pointer;
+    transition: r 0.2s ease;
+  }
+  .ny-map-dot:hover {
+    r: 9;
+  }
+</style>
+
+<script>
+(function() {
+  // Координаты (x, y) на карте 1000x420 выстроены слева направо по хронологии наступления Нового года
+  const zones = [
+    { region: "Киритимати (о. Рождества)", label: "UTC+14:00", offset: 14, x: 45, y: 215 },
+    { region: "Чатем (Новая Зеландия)", label: "UTC+13:45", offset: 13.75, x: 245, y: 360 },
+    { region: "Окленд, Самоа, Тонга", label: "UTC+13:00", offset: 13, x: 225, y: 345 },
+    { region: "Камчатка, Фиджи", label: "UTC+12:00", offset: 12, x: 210, y: 95 },
+    { region: "Магадан, Соломоновы о-ва", label: "UTC+11:00", offset: 11, x: 195, y: 110 },
+    { region: "Лорд-Хау (Австралия)", label: "UTC+10:30", offset: 10.5, x: 192, y: 315 },
+    { region: "Владивосток, Сидней", label: "UTC+10:00", offset: 10, x: 180, y: 305 },
+    { region: "Аделаида (Австралия)", label: "UTC+09:30", offset: 9.5, x: 155, y: 315 },
+    { region: "Токио, Сеул, Якутск", label: "UTC+09:00", offset: 9, x: 185, y: 165 },
+    { region: "Эукла (Австралия)", label: "UTC+08:45", offset: 8.75, x: 140, y: 310 },
+    { region: "Пекин, Сингапур, Иркутск", label: "UTC+08:00", offset: 8, x: 220, y: 165 },
+    { region: "Бангкок, Джакарта, Красноярск", label: "UTC+07:00", offset: 7, x: 245, y: 205 },
+    { region: "Янгон (Мьянма), Кокосовые о-ва", label: "UTC+06:30", offset: 6.5, x: 265, y: 195 },
+    { region: "Омск, Дакка, Бишкек", label: "UTC+06:00", offset: 6, x: 285, y: 140 },
+    { region: "Катманду (Непал)", label: "UTC+05:45", offset: 5.75, x: 295, y: 175 },
+    { region: "Нью-Дели, Коломбо (Индия)", label: "UTC+05:30", offset: 5.5, x: 305, y: 185 },
+    { region: "Екатеринбург, Ташкент, Астана", label: "UTC+05:00", offset: 5, x: 330, y: 120 },
+    { region: "Кабул (Афганистан)", label: "UTC+04:30", offset: 4.5, x: 345, y: 160 },
+    { region: "Самара, Дубай, Баку, Тбилиси", label: "UTC+04:00", offset: 4, x: 375, y: 145 },
+    { region: "Тегеран (Иран)", label: "UTC+03:30", offset: 3.5, x: 385, y: 165 },
+    { region: "Москва, Стамбул, Минск", label: "UTC+03:00", offset: 3, x: 410, y: 115 },
+    { region: "Калининград, Киев, Каир", label: "UTC+02:00", offset: 2, x: 435, y: 135 },
+{ region: "Берлин, Париж, Рим, Мадрид", label: "UTC+01:00", offset: 1, x: 460, y: 125 },
+{ region: "Лондон, Лиссабон, Рейкьявик", label: "UTC+00:00", offset: 0, x: 485, y: 115 },
+{ region: "Азорские о-ва, Кабо-Верде", label: "UTC-01:00", offset: -1, x: 545, y: 165 },
+{ region: "Фернанду-ди-Норонья (Бразилия)", label: "UTC-02:00", offset: -2, x: 615, y: 245 },
+{ region: "Буэнос-Айрес, Сан-Паулу", label: "UTC-03:00", offset: -3, x: 830, y: 325 },
+{ region: "Сент-Джонс (Ньюфаундленд)", label: "UTC-03:30", offset: -3.5, x: 855, y: 125 },
+{ region: "Сантьяго, Галифакс, Каракас", label: "UTC-04:00", offset: -4, x: 805, y: 265 },
+{ region: "Нью-Йорк, Торонто, Лима", label: "UTC-05:00", offset: -5, x: 810, y: 145 },
+{ region: "Чикаго, Мехико", label: "UTC-06:00", offset: -6, x: 775, y: 155 },
+{ region: "Денвер, Финикс", label: "UTC-07:00", offset: -7, x: 745, y: 145 },
+{ region: "Лос-Анджелес, Ванкувер", label: "UTC-08:00", offset: -8, x: 715, y: 150 },
+{ region: "Анкоридж (Аляска)", label: "UTC-09:00", offset: -9, x: 685, y: 90 },
+{ region: "Маркизские о-ва", label: "UTC-09:30", offset: -9.5, x: 910, y: 240 },
+{ region: "Гонолулу (Гавайи), Таити", label: "UTC-10:00", offset: -10, x: 935, y: 195 },
+{ region: "Американское Самоа, Ниуэ", label: "UTC-11:00", offset: -11, x: 965, y: 255 }
+];
+const grid = document.getElementById("ny-pro-grid");
+const title = document.getElementById("ny-pro-title");
+const mapMarkers = document.getElementById("ny-map-markers");
+const mapTooltip = document.getElementById("ny-map-tooltip");
+function pad(n) { return n < 10 ? "0" + n : n; }
+// Инициализация точек на карте один раз
+zones.forEach((z, idx) => {
+const circle = document.createElementNS("w3.org", "circle");
+circle.setAttribute("cx", z.x);
+circle.setAttribute("cy", z.y);
+circle.setAttribute("r", "5.5");
+circle.setAttribute("class", "ny-map-dot");
+circle.setAttribute("id", ny-dot-${idx});
+circle.setAttribute("stroke", "#090d16");
+circle.setAttribute("stroke-width", "1.5");
+circle.addEventListener("mouseenter", () => {
+mapTooltip.innerHTML = <strong>#${idx + 1} ${z.region}</strong> (${z.label});
+});
+mapMarkers.appendChild(circle);
+});
+function updateWidget() {
+const nowUtc = Date.now();
+const nowObj = new Date(nowUtc);
+let targetYear = nowObj.getUTCFullYear();
+if (nowObj.getUTCMonth() === 11) targetYear += 1;
+title.textContent = 🎄 Новый год ${targetYear} по всем поясам мира;
+let html = "";
+let nextZoneFound = false;
+zones.forEach((z, index) => {
+const targetUtc = Date.UTC(targetYear, 0, 1, 0, 0, 0) - z.offset * 3600 * 1000;
+const diff = targetUtc - nowUtc;
+const dot = document.getElementById(ny-dot-${index});
+let timeStr = "";
+let cardStyle = "background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, 0.12);";
+let timerColor = "#f8fafc";
+if (diff <= 0) {
+timeStr = "🎉 Уже наступил!";
+cardStyle = "background: rgba(20, 83, 45, 0.65); backdrop-filter: blur(6px); border: 1px solid rgba(74, 222, 128, 0.45);";
+timerColor = "#4ade80";
+if (dot) dot.setAttribute("fill", "#4ade80");
+} else {
+const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+const m = Math.floor((diff / 1000 / 60) % 60);
+const s = Math.floor((diff / 1000) % 60);
+timeStr = (d > 0 ? ${d}д  : "") + ${pad(h)}:${pad(m)}:${pad(s)};
+if (!nextZoneFound) {
+nextZoneFound = true;
+cardStyle = "background: rgba(113, 63, 18, 0.55); backdrop-filter: blur(6px); border: 1px solid rgba(250, 204, 21, 0.6);";
+timerColor = "#facc15";
+if (dot) dot.setAttribute("fill", "#facc15");
+} else {
+if (dot) dot.setAttribute("fill", "#38bdf8");
+}
+}
+html += <div style="${cardStyle} border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;"> <div> <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;"> <span style="font-size: 11px; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.15); padding: 2px 7px; border-radius: 6px;">#${index + 1}</span> <span style="font-size: 11px; color: #94a3b8; font-family: monospace;">${z.label}</span> </div> <div style="font-size: 14px; font-weight: 600; color: #e2e8f0; line-height: 1.3; margin-bottom: 10px;"> ${z.region} </div> </div> <div style="font-size: 19px; font-variant-numeric: tabular-nums; font-weight: 700; color: ${timerColor};"> ${timeStr} </div> </div>;
+});
+grid.innerHTML = html;
+}
+updateWidget();
+setInterval(updateWidget, 1000);
+// Плавающие картинки
+const floatContainer = document.getElementById("ny-pro-floaters");
+const animBtn = document.getElementById("ny-pro-anim-btn");
+const icons = ["❄️", "🎄", "🎁", "✨", "🥂", "🎅", "⛄", "🎆", "🔔"];
+let animOn = true;
+for (let i = 0; i < 36; i++) {
+const el = document.createElement("div");
+el.className = "ny-pro-floater";
+el.textContent = icons[Math.floor(Math.random() * icons.length)];
+el.style.left = Math.random() * 100 + "%";
+el.style.fontSize = (15 + Math.random() * 18) + "px";
+el.style.animationDuration = (9 + Math.random() * 12) + "s";
+el.style.animationDelay = (-Math.random() * 15) + "s";
+floatContainer.appendChild(el);
+}
+animBtn.addEventListener("click", () => {
+animOn = !animOn;
+floatContainer.style.display = animOn ? "block" : "none";
+animBtn.textContent = animOn ? "❄️ Эффекты: ВКЛ" : "❄️ Эффекты: ВЫКЛ";
+});
+// Музыкальный синтезатор с 4 мелодиями
+const musicBtn = document.getElementById("ny-pro-music-btn");
+const trackSelect = document.getElementById("ny-track-select");
+let audioCtx = null;
+let isPlaying = false;
+let loopTimer = null;
+const tracks = {
+jingle: [
+[659.25, 0.25], [659.25, 0.25], [659.25, 0.5],
+[659.25, 0.25], [659.25, 0.25], [659.25, 0.5],
+[659.25, 0.25], [783.99, 0.25], [523.25, 0.35], [587.33, 0.15], [659.25, 0.8],
+[698.46, 0.25], [698.46, 0.25], [698.46, 0.35], [698.46, 0.15],
+[698.46, 0.25], [659.25, 0.25], [659.25, 0.25], [659.25, 0.25],
+[659.25, 0.25], [587.33, 0.25], [587.33, 0.25], [659.25, 0.25], [587.33, 0.5], [783.99, 0.6],
+[0, 0.3]
+],
+elka: [
+[392.00, 0.35], [659.25, 0.35], [659.25, 0.35], [587.33, 0.35],
+[659.25, 0.35], [523.25, 0.35], [392.00, 0.35], [392.00, 0.35],
+[392.00, 0.35], [659.25, 0.35], [659.25, 0.35], [698.46, 0.35],
+[587.33, 0.35], [783.99, 0.7], [0, 0.15],
+[783.99, 0.35], [440.00, 0.35], [440.00, 0.35], [698.46, 0.35],
+[698.46, 0.35], [659.25, 0.35], [587.33, 0.35], [523.25, 0.7],
+[0, 0.3]
+],
+wish: [
+[392.00, 0.3], [523.25, 0.3], [523.25, 0.15], [587.33, 0.15], [523.25, 0.15], [493.88, 0.15],
+[440.00, 0.3], [440.00, 0.3], [440.00, 0.3],
+[587.33, 0.3], [587.33, 0.15], [659.25, 0.15], [587.33, 0.15], [523.25, 0.15],
+[493.88, 0.3], [392.00, 0.3], [392.00, 0.3],
+[659.25, 0.3], [659.25, 0.15], [698.46, 0.15], [659.25, 0.15], [587.33, 0.15],
+[523.25, 0.3], [440.00, 0.3], [392.00, 0.15], [392.00, 0.15],
+[440.00, 0.3], [587.33, 0.3], [493.88, 0.3], [523.25, 0.7],
+[0, 0.3]
+],
+chimes: [
+[523.25, 0.5], [659.25, 0.5], [587.33, 0.5], [392.00, 0.9], [0, 0.2],
+[523.25, 0.5], [587.33, 0.5], [659.25, 0.5], [523.25, 0.9], [0, 0.3],
+[220.00, 1.1], [0, 0.2], [220.00, 1.1], [0, 0.2], [220.00, 1.1], [0, 0.2], [220.00, 1.4],
+[0, 0.4]
+]
+};
+function playCurrentTrack() {
+if (!isPlaying) return;
+if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+if (audioCtx.state === "suspended") audioCtx.resume();
+const selected = trackSelect.value;
+const notes = tracks[selected] || tracks.jingle;
+let time = audioCtx.currentTime + 0.05;
+let totalDur = 0;
+notes.forEach(([freq, dur]) => {
+if (freq > 0) {
+const osc = audioCtx.createOscillator();
+const gain = audioCtx.createGain();
+osc.type = selected === "chimes" ? "sine" : "triangle";
+osc.frequency.setValueAtTime(freq, time);
+gain.gain.setValueAtTime(0.001, time);
+gain.gain.exponentialRampToValueAtTime(selected === "chimes" ? 0.22 : 0.13, time + 0.03);
+gain.gain.exponentialRampToValueAtTime(0.001, time + dur * 0.94);
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+osc.start(time);
+osc.stop(time + dur);
+}
+time += dur;
+totalDur += dur;
+});
+loopTimer = setTimeout(playCurrentTrack, totalDur * 1000);
+}
+function stopMusic() {
+clearTimeout(loopTimer);
+if (audioCtx) {
+audioCtx.close();
+audioCtx = null;
+}
+}
+musicBtn.addEventListener("click", () => {
+isPlaying = !isPlaying;
+if (isPlaying) {
+musicBtn.innerHTML = "⏸️ Пауза";
+musicBtn.style.background = "linear-gradient(135deg, #059669, #10b981)";
+playCurrentTrack();
+} else {
+musicBtn.innerHTML = "▶️ Играть";
+musicBtn.style.background = "linear-gradient(135deg, #2563eb, #4f46e5)";
+stopMusic();
+}
+});
+trackSelect.addEventListener("change", () => {
+if (isPlaying) {
+stopMusic();
+playCurrentTrack();
+}
+});
+})();
